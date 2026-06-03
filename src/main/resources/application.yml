@@ -1,0 +1,32 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: alert-noise-reduction
+  
+  datasource:
+    url: jdbc:sqlite:./data/alert_noise_reduction.db
+    driver-class-name: org.sqlite.JDBC
+  
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.example.alertnoisereduction: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+project:
+  name: 客户使用告警降噪 API
+  version: 1.0.0
+  api:
+    v1:
+      prefix: /api/v1
